@@ -1,41 +1,27 @@
-
 package org.example.MultiThreadMe.GeminiAssesment.dayOnep3;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class WorkerPool {
-
-    List<ConcurrentWorker> workers;
+    private final List<Thread> workerThreads;
 
     public WorkerPool(TaskQueue tq, int total) {
-        workers = new ArrayList<>();
+        this.workerThreads = new ArrayList<>();
         for (int i = 0; i < total; i++) {
-            workers.add(new ConcurrentWorker("Worker " + i, tq));
+            this.workerThreads.add(new Thread(new ConcurrentWorker("Worker " + i, tq)));
         }
     }
 
     public void startWorkers() {
-        for (ConcurrentWorker c : workers) {
-
+        for (Thread worker : workerThreads) {
+            worker.start();
         }
     }
 
-    public void work() {
-
-        var threads = workers.parallelStream().map(r -> {
-            Thread t = new Thread(r);
-            t.start();
-            return t;
-        });
-
-        threads.forEach(t -> {
-            try {
-                t.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        });
+    public void joinWorkers() throws InterruptedException {
+        for (Thread worker : workerThreads) {
+            worker.join();
+        }
     }
-
 }

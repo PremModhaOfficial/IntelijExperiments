@@ -1,7 +1,7 @@
 package org.example.MultiThreadMe.GeminiAssesment.dayOnep3;
 
 public interface Task {
-    void executeBy(Worker worker);
+    void executeBy(ConcurrentWorker worker);
 
     String getName();
 }
@@ -26,7 +26,7 @@ class NamedTask implements Task {
     }
 
     @Override
-    synchronized public void executeBy(Worker worker) {
+    synchronized public void executeBy(ConcurrentWorker worker) {
         if (isDone) {
             throw new Error("Task Already done");
         }
